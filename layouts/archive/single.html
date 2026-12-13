@@ -68,7 +68,7 @@
                         {{ $imgUrl := . }}
                         {{ $caption := "" }}
                         {{ $found := false }}
-                        {{ range site.Data.gallery }}
+                        {{ range hugo.Data.gallery }}
                             {{ if eq .image $imgUrl }}
                                 {{ $caption = .title }}
                                 {{ $found = true }}

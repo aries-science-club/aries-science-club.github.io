@@ -246,8 +246,8 @@
 
     <!-- Resource Cards -->
     <div class="resources-grid" id="resources-grid">
-        {{ range (where .Pages "Params.draft" "ne" true) }}
-        {{ $type := lower (default "other" .Params.type) }}
+        {{ range (where .Pages "Draft" "ne" true) }}
+        {{ $type := lower (default "other" .Type) }}
         <div class="resource-card" data-type="{{ $type }}" data-tags="{{ with .Params.tags }}{{ delimit . " " | lower }}{{ end }}" data-aos="fade-up">
             <div class="resource-thumb">
                 {{ if .Params.thumbnail }}
@@ -282,8 +282,8 @@
 
             <div class="resource-body">
                 <div class="resource-title">{{ .Title }}</div>
-                {{ if .Params.description }}
-                <div class="resource-desc">{{ .Params.description }}</div>
+                {{ if .Description }}
+                <div class="resource-desc">{{ .Description }}</div>
                 {{ else if .Summary }}
                 <div class="resource-desc">{{ .Summary }}</div>
                 {{ end }}

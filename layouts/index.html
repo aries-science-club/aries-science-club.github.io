@@ -178,7 +178,7 @@
                 <div class="post-card">
                     <img src="{{ .Params.cover_image }}" alt="{{ .Title }}" />
                     <h3>{{ .Title }}</h3>
-                    <p class="excerpt">{{ .Params.summary | truncate 120 }}</p>
+                    <p class="excerpt">{{ .RawSummary | truncate 120 }}</p>
                     <p class="meta">
                         By {{ .Params.author | default "ARIES Science Club" }},
                         on {{ .Params.display_date | default (cond .Date.IsZero "Past Event" (.Date.Format "02 Jan 2006")) }}

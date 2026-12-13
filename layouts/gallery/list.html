@@ -114,7 +114,7 @@
                 <button class="chip active" data-tag="all">All Photos</button>
                 
                 {{ $allTags := slice }}
-                {{ range site.Data.gallery }}
+                {{ range hugo.Data.gallery }}
                     {{ with .tags }}{{ range . }}{{ $tag := . | lower }}{{ if not (in $allTags $tag) }}{{ $allTags = $allTags | append $tag }}{{ end }}{{ end }}{{ end }}
                     {{ if not (in $allTags .year) }}{{ $allTags = $allTags | append .year }}{{ end }}
                 {{ end }}
@@ -128,7 +128,7 @@
         <div id="gallery-container">
             
             {{ $years := slice }}
-            {{ range site.Data.gallery }}
+            {{ range hugo.Data.gallery }}
                 {{ if not (in $years .year) }}{{ $years = $years | append .year }}{{ end }}
             {{ end }}
 
@@ -141,7 +141,7 @@
                     
                     {{ range $months }}
                         {{ $currentMonth := . }}
-                        {{ $photosInMonth := where (where site.Data.gallery "year" $currentYear) "month" $currentMonth }}
+                        {{ $photosInMonth := where (where hugo.Data.gallery "year" $currentYear) "month" $currentMonth }}
 
                         {{ if gt (len $photosInMonth) 0 }}
                         <div class="gallery-month-wrapper">
